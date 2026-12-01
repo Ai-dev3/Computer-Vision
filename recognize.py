@@ -11,6 +11,8 @@ import math
 
 import joblib;
 
+MAX_DIST = 1.0
+
 #finding the model
 model_path = (Path(__file__).resolve().parent/ "Models" / "hand_landmarker.task")
 #how to run the model
@@ -167,14 +169,14 @@ while True:
             #1.0 means all 3 neighbors voted the same
             votes = classifier.predict_proba([row])[0]
             agree = votes.max()
-            max_dist = 1.0 #could use tuning
             expected_hands = 2 if candidate == "Malevolent Shrine" else 1
-            if (len(hands) == expected_hands and agree == 1.0 and third_dist <= max_dist):
+            if (len(hands) == expected_hands and agree == 1.0 and third_dist <= MAX_DIST):
                 predicted_label = candidate
             #temp figure out max distance
-            cv2.putText(frame, f"{candidate} | distance: {third_dist:.2f}",
+            cv2.putText(frame, f"{candidate} | distance: {third_dist:.2f}/{MAX_DIST:.2f}"
+                        f"Vote: {agree:.2f} Hands OK: {expected_hands} ",
                         (10, height - 15), cv2.FONT_HERSHEY_SIMPLEX,
-                        0.5, (255, 255, 255), 1, cv2.LINE_AA)
+                        0.45, (255, 255, 255), 1, cv2.LINE_AA)
 
 
     # 3. Use the predicted label to choose and draw its picture.
